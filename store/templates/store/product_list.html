@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+</head>
+<body>
+    <h1>Products</h1>
+
+    <ul>
+        {% for product in products %}
+            <li>
+                <h2>
+                    <a href="{% url 'product_detail' product.id %}">{{ product.name }}</a>
+                </h2>
+                <p>{{ product.description|truncatewords:15 }}</p>
+                <p>Price: ₹{{ product.price }}</p>
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" width="200">
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No products available.</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }} |
+        <a href="{% url 'cart' %}">Cart</a> |
+        <a href="{% url 'logout' %}">Logout</a></p>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'signup' %}">Sign Up</a>
+    {% endif %}
+</body>
+</html>

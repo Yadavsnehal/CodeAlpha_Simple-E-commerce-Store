@@ -1,0 +1,11 @@
+<h1>Checkout</h1>
+<ul>
+    {% for item in cart_items %}
+        <li>{{ item.product.name }} (x{{ item.quantity }})</li>
+    {% endfor %}
+</ul>
+<h3>Total: ₹{{ total }}</h3>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Order</button>
+</form>

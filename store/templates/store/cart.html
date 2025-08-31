@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+</head>
+<body>
+    <h1>Your Cart</h1>
+<ul>
+    {% for item in cart_items %}
+        <li>
+            {{ item.product.name }} (x{{ item.quantity }}) - ₹{{ item.product.price|floatformat:2 }}
+            <a href="{% url 'remove_from_cart' item.pk %}">Remove</a>
+        </li>
+    {% endfor %}
+</ul>
+<h3>Total: ₹{{ total }}</h3>
+<a href="{% url 'checkout' %}">Proceed to Checkout</a>
+
+</body>
+</html>
